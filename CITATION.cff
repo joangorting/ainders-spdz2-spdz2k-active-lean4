@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Machine-Checked Active Security of Two-Stage Adaptive SPDZ2 and SPDℤ2k in Lean 4"
+message: "If you use this formalization, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Houlberg
+    given-names: Anders
+    orcid: "https://orcid.org/0009-0001-5943-3957"
+    affiliation: "Ainders Math Lab, Copenhagen"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-23"
+repository-code: "https://github.com/joangorting/ainders-spdz2-spdz2k-active-lean4"
+keywords:
+  - multiparty-computation
+  - spdz
+  - spdz2k
+  - lean4
+  - formal-verification
+  - information-theoretic-mac

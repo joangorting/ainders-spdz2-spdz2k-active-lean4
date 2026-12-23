@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SPDZ.spdz2_two_stage_adaptive_active_security",
+    "SPDZ.single_batch_selective_failure_separation",
+    "SPDZ.spdz2k_two_stage_adaptive_active_security"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

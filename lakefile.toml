@@ -1,0 +1,28 @@
+name = "aarhus_spdz_lean4"
+version = "0.1.0"
+description = "Lean 4.36.0 machine-checked two-stage adaptive-shift active security of SPDZ2 (arbitrary finite fields) and SPDZ2k (rings Z/2^{k+s}Z)"
+license = "MIT"
+keywords = ["math", "cryptography", "mpc", "spdz", "spdz2k", "secret-sharing", "information-theoretic-mac"]
+defaultTargets = ["SPDZ", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SPDZ"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

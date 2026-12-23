@@ -1,0 +1,308 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Machine-Checked Active Security of Two-Stage Adaptive SPDZ2 and SPDℤ2k in Lean 4.36.0"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
+    Houlberg providing machine-checked stand-alone statistical active
+    simulation-with-abort security proofs for the online phase of the SPDZ
+    dishonest-majority multiparty computation family (Aarhus/Bristol SPDZ and
+    SPDZ2; CWI/Leiden/Aarhus/NTU SPDℤ2k) in the ideal authenticated-
+    preprocessing (F_Prep) and ideal-commitment (F_Commit) hybrid model
+    (static corruption, deterministic rushing adaptive strategies, dealt
+    inputs without adaptive corrupt input choice or extraction, and no UC
+    environment or composition theorem). Three flagship theorems are exposed
+    in Challenge.lean and proved in Solution.lean:
+    (1) SPDZ.spdz2_two_stage_adaptive_active_security — two-stage gate-by-gate
+    adaptive rushing active security of SPDZ2 over arbitrary finite fields
+    [Field F] [Fintype F] [DecidableEq F] (covering prime, binary, and
+    prime-power fields), arbitrary party count n, arbitrary dishonest-majority
+    coalition C with an honest party h0 not in C, and arbitrary arithmetic
+    circuits ArithCircuit F numIn numMul numOut. The theorem certifies
+    pointwise and probabilistic honest completeness (Pr = 1), existence of a
+    randomness bijection phi coupling real and simulated executions pointwise
+    outside an event of probability at most (2|F| - 1)/|F|^2 (constructed as
+    an explicit Feistel bijection in SPDZ/FieldProtocol.lean), unified
+    statistical distance tvDist(Real, Sim) <= (2|F| - 1)/|F|^2 with zero
+    factor-of-2 loss across Stage-1 multiplication MACCheck and Stage-2 output
+    MACCheck, unbounded Boolean distinguisher advantage <= (2|F| - 1)/|F|^2,
+    and existence of a 2-party tightness adversary on mulCircuit F at ![0, 1]
+    attaining tvDist(Real, Sim) = (2|F| - 1)/|F|^2 identically (constructed in
+    SPDZ/FieldTightness.lean).
+    (2) SPDZ.single_batch_selective_failure_separation — formal pre-check
+    output-opening leakage separation for single-batch SPDZ on
+    C(x_0, x_1) = x_0 * x_1, proving that opening outputs before checking
+    multiplication MACs lets the corrupt strategy selectiveFailureAdv
+    (injecting +1 on d_0) make real views on ![0, a] and ![0, b] (a != b,
+    identical ideal output ![0]) satisfy tvDist = 1, so no simulator over any
+    finite uniform sample space Omega_s achieves tvDist < 1/2 on both inputs,
+    even though the late MACCheck aborts with input-independent exact
+    probability 1 - (2|F| - 1)/|F|^2.
+    (3) SPDZ.spdz2k_two_stage_adaptive_active_security — full-circuit
+    two-stage gate-by-gate adaptive rushing active simulation-with-abort
+    proof for an explicit full-ring-opening adaptation of SPDℤ2k over rings
+    ZMod (2^(k+s)) (k >= 1, s >= 1) with MAC key shares in ZMod (2^s) and
+    independently authenticated upper-bit carry masks [2^k * r_l] (giving
+    corrupt parties full RingCorrupt preprocessing including carry shares from
+    gate 0; differing from the original Cramer et al. CRYPTO 2018 Figures 4,
+    5, and 7 opening/check details as documented in fidelity.divergences,
+    README.md, and the companion paper). The theorem certifies pointwise and
+    probabilistic honest completeness (Pr = 1), existence of a randomness
+    bijection phi with mismatch probability <= (s + 5)/(4 * 2^s) (constructed
+    via a ring Feistel-plus-carry bijection in SPDZ/RingProtocol.lean),
+    unified statistical distance tvDist(Real, Sim) <= (s + 5)/(4 * 2^s) with
+    zero factor-of-2 loss even under upper-bit Stage-1 shifts, unbounded
+    Boolean distinguisher advantage <= (s + 5)/(4 * 2^s), and self-contained
+    re-proofs of the standalone ring batch soundness bound (s + 5)/(4 * 2^s),
+    its strict improvement over (s + 1)/2^s for s >= 2, and the exact 1/2
+    zero-divisor acceptance of 2^(k+s-1) (these standalone algebraic ring
+    properties were already machine-checked in cslib-frontier, where the
+    strict comparison holds for all s >= 1 alongside exact batch tightness,
+    and are not claimed as new).
+    Relative to the surveyed prior formalizations (cslib-frontier, CatCrypt,
+    and Haagh et al. CSF 2018), this development adds two-stage gate-by-gate
+    adaptive active SPDZ2 over arbitrary finite fields with non-withheld
+    outputs, the pre-check output-opening leakage separation, and full-circuit
+    two-stage adaptive active SPDℤ2k simulation-with-abort with carry masking.
+    Zero sorry in Solution, zero native_decide/ofReduceBool/unsafe/partial/
+    opaque/implemented_by/extern, and standard Lean axioms only (propext,
+    Classical.choice, Quot.sound).
+  authors:
+    - "Anders Houlberg"
+  license: "MIT"
+  responsible_maintainers:
+    - "Anders Houlberg"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+  msc2020:
+    - "94A60"
+    - "68V15"
+    - "68V20"
+
+sources:
+  - title: "Machine-Checked Active Security of Two-Stage Adaptive SPDZ2 and SPDℤ2k in Lean 4"
+    authors:
+      - "Anders Houlberg"
+    id: "dk14-aarhus-spdz-lean4-v1"
+    type: "other"
+    location: "https://github.com/joangorting/ainders-spdz2-spdz2k-active-lean4"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Author's companion v1.0.0 technical paper (dk14_aarhus_spdz_lean4.pdf),
+      distributed alongside this repository in the v1.0.0 release archive.
+  - title: "Multiparty Computation from Somewhat Homomorphic Encryption"
+    authors:
+      - "Ivan Damgård"
+      - "Valerio Pastro"
+      - "Nigel Smart"
+      - "Sarah Zakarias"
+    id: "eprint:2011/535"
+    type: "paper"
+    location: "https://eprint.iacr.org/2011/535"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "CRYPTO 2012 paper introducing SPDZ; online phase adapted to the (F_Prep, F_Commit) stand-alone hybrid with dealt inputs."
+  - title: "Practical Covertly Secure MPC for Dishonest Majority — Or: Breaking the SPDZ Limits"
+    authors:
+      - "Ivan Damgård"
+      - "Marcel Keller"
+      - "Enrique Larraia"
+      - "Valerio Pastro"
+      - "Peter Scholl"
+      - "Nigel P. Smart"
+    id: "eprint:2012/642"
+    type: "paper"
+    location: "https://eprint.iacr.org/2012/642"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "ESORICS 2013 / SPDZ2 paper introducing commit-and-open batch MACCheck; online phase adapted to the (F_Prep, F_Commit) stand-alone hybrid with dealt inputs."
+  - title: "SPDℤ2k: Efficient MPC mod 2^k for Dishonest Majority"
+    authors:
+      - "Ronald Cramer"
+      - "Ivan Damgård"
+      - "Daniel Escudero"
+      - "Peter Scholl"
+      - "Chaoping Xing"
+    id: "eprint:2018/482"
+    type: "paper"
+    location: "https://eprint.iacr.org/2018/482"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      CRYPTO 2018 paper introducing SPDℤ2k; online phase adapted to the
+      (F_Prep, F_Commit) stand-alone hybrid with dealt inputs, full-width
+      ZMod (2^(k+s)) openings, and independently authenticated upper-bit carry
+      masks [2^k * r_l] (differing from Figures 4, 5, and 7 as detailed in
+      fidelity.divergences).
+
+related_formalizations:
+  - id: "https://github.com/cslib-community/cslib-frontier"
+    relationship: "independent"
+    note: >-
+      cslib-frontier (Seth, Schlesinger, Schoppmann, Diaa, 2026): Lean 4
+      library whose SPDZ/SPDZCircuit/SPDZ2k source modules formalize prime-
+      field ZMod q passive SPDZ circuit privacy, static-shift single-batch
+      withheld-output simulation (SPDZCircuit/Active.lean), and standalone
+      SPDℤ2k algebraic cheating equations (SPDZ2k.lean and SPDZ2kConcrete.lean,
+      already machine-checking the (s+5)/(4*2^s) batch bound, strict
+      comparison to Cramer et al. for all s >= 1, exact 1/2 zero-divisor
+      acceptance, and exact batch tightness); leaves two-stage gate-by-gate
+      adaptive active SPDZ2, pre-check output-opening leakage separation,
+      arbitrary finite fields, and full-circuit two-stage adaptive active
+      SPDℤ2k simulation open.
+  - id: "https://eprint.iacr.org/2026/604"
+    relationship: "independent"
+    note: >-
+      CatCrypt (Spitters, Aarhus University, IACR ePrint 2026/604; see also
+      Haagh et al. CSF 2018 for honest-majority EasyCrypt MPC): Lean 4
+      verified cryptography framework covering 172 protocols/constructions
+      (Signal, TLS 1.3, ML-KEM-512, Sigma-protocols/Fiat-Shamir, Shamir
+      secret sharing, MPC-in-the-Head); inspection of ePrint 2026/604 and
+      spitters/CatCrypt-core shows no SPDZ or SPDℤ2k online MPC simulation
+      modules.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI-assisted Lean 4 formalization workflow"
+      models:
+        - "claude-opus-5-6"
+      tool_setup: >-
+        Proof production and pre-submission automated review: human-directed
+        Lean 4.36.0 proof engineering and zero-prior-context blind adversarial
+        automated audit by claude-opus-5-6 (0 blockers, 0 major findings) on
+        the frozen Lean source files.
+    - method: "agent"
+      framework: "Codex CLI"
+      models:
+        - "gpt-6.3-astra"
+      tool_setup: >-
+        External cross-family pre-submission adversarial review: independent
+        zero-prior-context blind automated audit by gpt-6.3-astra (reasoning
+        effort xhigh) culminating in a final sign-off pass (0 blockers, 0
+        major findings, 0 minor findings) on the exact same frozen Lean source
+        files.
+  notes: >-
+    Directed, supervised, and maintained by Anders Houlberg (ORCID
+    0009-0001-5943-3957, anders@ainders.dk, Ainders Math Lab, Copenhagen),
+    who oversaw problem formulation, workflow supervision, theorem statements,
+    provenance metadata, and publication approval (this author oversight is
+    not an independent mathematical peer review). All 13 Lean source files
+    (Challenge.lean, Solution.lean, SPDZ.lean, and 10 SPDZ/*.lean modules)
+    use Lean 4.36.0 module headers with zero sorry in Solution, zero
+    native_decide/ofReduceBool/unsafe/partial/opaque/implemented_by/extern,
+    and standard Lean axioms only [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Proves SPDZ.spdz2_two_stage_adaptive_active_security,
+    SPDZ.single_batch_selective_failure_separation, and
+    SPDZ.spdz2k_two_stage_adaptive_active_security in Lean 4.36.0 with Mathlib
+    v4.36.0 for the online phase of SPDZ2 and the full-ring-opening adaptation
+    of SPDℤ2k in the stand-alone (F_Prep, F_Commit) hybrid model. Offline
+    preprocessing, computational commitments, adaptive input choice/extraction,
+    and UC composition are outside the formalization. The only sorry stubs are
+    the three challenge declarations in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "SPDZ.spdz2_two_stage_adaptive_active_security"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "SPDZ.single_batch_selective_failure_separation"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "SPDZ.spdz2k_two_stage_adaptive_active_security"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All protocol definitions, adversary interfaces, and probability helpers in
+    SPDZ/Defs.lean match Challenge.lean; Comparator mechanically verifies
+    agreement of the three selected theorems (and permitted axioms) between
+    isolated Challenge.lean and Solution.lean builds rather than checking
+    textual file identity. Modeling divergences from the full literature
+    protocols: (1) ideal (F_Prep, F_Commit) hybrid with dealt inputs (no
+    offline preprocessing, no real commitment instantiation, no adaptive
+    corrupt-input choice or extraction, and stand-alone statistical security
+    rather than UC); (2) static corruption with deterministic rushing adaptive
+    strategies (covering randomized adversaries by convexity of total
+    variation distance), with message omission modeled via arbitrary corrupt
+    broadcasts rather than a distinct abort-on-silence channel; (3) the
+    SPDℤ2k theorem formalizes an explicit two-stage full-ring-opening
+    adaptation rather than literal Figures 4, 5, and 7 of Cramer et al.
+    (CRYPTO 2018): full-width ZMod (2^(k+s)) multiplication mask openings,
+    exact ZMod (2^(k+s)) Beaver products, independently authenticated
+    upper-bit carry masks [2^k * r_l] on output openings (with corrupt shares
+    supplied in RingCorrupt from gate 0), and two-stage commit-and-open batch
+    MACCheck with ZMod (2^s) challenge weights; (4) the identifier
+    SPDZ.single_batch_selective_failure_separation preserves the informal
+    "selective failure" shorthand from cslib-frontier's SPDZCircuit/Active.lean
+    docstring, whereas technically the attack demonstrates direct pre-check
+    output-value leakage rather than input-dependent abort.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-6 (zero-prior-context pre-submission blind automated audit; not external human peer review)"
+    - "gpt-6.3-astra (xhigh; external cross-family zero-prior-context pre-submission blind automated audit; not external human peer review)"
+  notes: >-
+    No independent external human peer review of the mathematics was completed
+    prior to submission. Anders Houlberg directed the project, inspected
+    theorem statements, provenance metadata, and release artifacts, and
+    approved publication. Pre-submission verification consisted of: (1) a
+    clean-build multi-kernel check on the frozen Lean 4.36.0 sources (fresh
+    lake --wfail build, #print axioms, leanchecker --fresh -v Solution across
+    all 12 proof files / 206 source theorems, leanexport + nanoda_bin [11,966
+    decls] + con-ron --verified [10,995 decls] covering the 3 flagship
+    theorems and their 192-theorem transitive dependency closure, a local
+    unsandboxed lake comparator alignment diagnostic, and Fidelity.lean); and
+    (2) independent zero-prior-context blind automated sign-off audits by
+    claude-opus-5-6 and external cross-family gpt-6.3-astra (xhigh) on the
+    exact same frozen Lean source files (both 0 blockers, 0 major findings).
+    All 13/13 Lean source files plus LICENSE, comparator.json, lakefile.toml,
+    lake-manifest.json, and lean-toolchain in this v1.0.0 release are 100%
+    SHA-256 byte-identical to audited RC1. Palomar's own Linux x86_64 bwrap
+    mechanical verification and automated editorial review take place before
+    registration and are separate from pre-submission review.
+
+alignment:
+  namespace: "SPDZ"
+  statements:
+    - source: "Pillar 1 (SPDZ2 over arbitrary finite fields): pointwise and probabilistic honest completeness (Pr = 1), existence of a randomness bijection phi with Real(phi omega) != Sim(omega) probability <= (2|F|-1)/|F|^2 (constructed as an explicit Feistel bijection in SPDZ/FieldProtocol.lean), unified tvDist <= (2|F|-1)/|F|^2 and Boolean distinguisher advantage <= (2|F|-1)/|F|^2 across two-stage adaptive rushing execution, and existence of a 2-party tightness adversary on mulCircuit F at ![0, 1] attaining tvDist = (2|F|-1)/|F|^2 (constructed in SPDZ/FieldTightness.lean)"
+      lean: "SPDZ.spdz2_two_stage_adaptive_active_security"
+      module: "Solution"
+      status: "proved"
+    - source: "Pillar 2 (Pre-Check Output-Opening Leakage Separation): on mulCircuit F at ![0, a] vs ![0, b] (a != b, identical ideal output ![0]), opening outputs before MACCheck under selectiveFailureAdv separates real views with tvDist = 1, prevents any simulator over a finite uniform sample space Omega_s from achieving tvDist < 1/2 on both inputs, and aborts the late MACCheck with input-independent exact probability 1 - (2|F|-1)/|F|^2"
+      lean: "SPDZ.single_batch_selective_failure_separation"
+      module: "Solution"
+      status: "proved"
+    - source: "Pillar 3 (Full-Circuit Two-Stage Adaptive SPDℤ2k Adaptation over ZMod (2^(k+s))): pointwise and probabilistic honest completeness (Pr = 1), existence of a randomness bijection phi with mismatch probability <= (s+5)/(4*2^s) (constructed via ring Feistel + carry masking in SPDZ/RingProtocol.lean), unified tvDist <= (s+5)/(4*2^s) and Boolean distinguisher advantage <= (s+5)/(4*2^s), plus self-contained re-proofs of standalone ring batch MAC soundness <= (s+5)/(4*2^s), strict comparison to (s+1)/2^s for s >= 2, and exact 1/2 zero-divisor acceptance of 2^(k+s-1)"
+      lean: "SPDZ.spdz2k_two_stage_adaptive_active_security"
+      module: "Solution"
+      status: "proved"
